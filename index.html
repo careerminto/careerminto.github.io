@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Minto — IT Roles & Career Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">Career<span> Minto</span></a>
+  <ul class="nav-links">
+    <li><a href="#roles">Explore Roles</a></li>
+    <li><a href="#company-directory">By Company</a></li>
+    <li><a href="#top-skills">Top Skills</a></li>
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#companies">Top Employers</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cta" onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'})">Explore Roles →</button>
+    <button class="nav-cta" style="background:transparent;border:1px solid var(--border-blue);color:var(--text-primary);" onmouseover="this.style.background='var(--blue-glow)'" onmouseout="this.style.background='transparent'" onclick="document.getElementById('company-directory').scrollIntoView({behavior:'smooth'})">Explore Companies →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇮🇳 Built for India's IT Workforce</div>
+    <h1>Your Career in<br><span class="grad">Indian IT</span><br>Starts Here</h1>
+    <p class="hero-sub">Explore 150+ roles across 14 tech domains. Discover designations, key responsibilities, learning paths and companies actively hiring across India.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#roles">Browse All Roles →</a>
+      <a class="btn-outline" href="#company-directory">Browse by Company</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" id="stat-0" data-target="150" data-suffix="+">0</div><div class="stat-label">IT Roles Covered</div></div>
+      <div><div class="stat-num" id="stat-1" data-target="14" data-suffix="">0</div><div class="stat-label">Tech Domains</div></div>
+      <div><div class="stat-num" id="stat-2" data-target="70" data-suffix="+">0</div><div class="stat-label">Hiring Companies</div></div>
+      <div><div class="stat-num" id="stat-3" data-target="500" data-suffix="+">0</div><div class="stat-label">Designations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="features" style="background:rgba(17,34,64,0.4);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;text-align:center">
+  <div class="fade-up">
+    <span class="section-tag">Why Career Minto</span>
+    <h2 class="section-title">Everything you need to plan your IT career</h2>
+    <p class="section-sub">From fresh graduates to seasoned professionals — get complete clarity on roles, skills and progression in India's booming tech industry.</p>
+  </div>
+  <div class="features-grid fade-up">
+    <div class="feat-card"><div class="feat-icon">🎯</div><div class="feat-title">Role Clarity</div><div class="feat-desc">Understand exact responsibilities for every designation — from Trainee to CTO level roles at Indian IT companies.</div></div>
+    <div class="feat-card"><div class="feat-icon">📚</div><div class="feat-title">Learning Roadmaps</div><div class="feat-desc">Curated skills and certifications for each role. Know exactly what to learn to land your target designation.</div></div>
+    <div class="feat-card"><div class="feat-icon">🚀</div><div class="feat-title">Career Progression</div><div class="feat-desc">Step-by-step career paths showing realistic promotion timelines at TCS, Infosys, Wipro and beyond.</div></div>
+    <div class="feat-card"><div class="feat-icon">🏢</div><div class="feat-title">Company Explorer</div><div class="feat-desc">Browse roles by company — see every department and position each company hires for across India.</div></div>
+  </div>
+</section>
+
+<!-- ROLES EXPLORER -->
+<section id="roles">
+  <div class="fade-up">
+    <span class="section-tag">Roles Explorer</span>
+    <h2 class="section-title">Browse IT Roles by Domain</h2>
+    <p class="section-sub">Click any card to see designations, responsibilities, learning topics, career path and hiring companies.</p>
+  </div>
+  <div class="search-wrap fade-up">
+    <input type="text" id="searchInput" placeholder="Search by role, skill, company, or keyword..." oninput="filterRoles()">
+    <span class="search-icon">🔍</span>
+  </div>
+  <div class="cat-filter fade-up" id="catFilter"></div>
+  <div class="results-info fade-up" id="resultsInfo"></div>
+  <div class="roles-grid" id="rolesGrid"></div>
+</section>
+
+<!-- COMPANY DIRECTORY -->
+<section id="company-directory">
+  <div class="fade-up">
+    <span class="section-tag">Company Directory</span>
+    <h2 class="section-title">Explore Roles by Company</h2>
+    <p class="section-sub">Select any company to see all departments and roles they hire for — from MAANG to Indian IT giants.</p>
+  </div>
+  <div class="dir-wrap fade-up">
+    <div class="dir-search-bar">
+      <i class="ti ti-search sico"></i>
+      <input type="text" id="dir-search" placeholder="Search companies or roles (e.g. 'software engineer', 'TCS')…" oninput="renderDir()">
+    </div>
+    <div class="dir-filters" id="dir-filters"></div>
+    <div class="dir-count" id="dir-count"></div>
+    <div id="dir-content"></div>
+  </div>
+</section>
+
+<!-- TOP COMPANIES -->
+<section id="companies" style="background:rgba(17,34,64,0.4);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="fade-up">
+    <span class="section-tag">Top Employers</span>
+    <h2 class="section-title">Companies Hiring Across India</h2>
+    <p class="section-sub">From IT services giants to unicorn startups — explore the full landscape of Indian tech employers.</p>
+  </div>
+  <div class="companies-row fade-up">
+    <div class="company-pill cp-maang">Google India</div>
+    <div class="company-pill cp-maang">Microsoft India</div>
+    <div class="company-pill cp-maang">Amazon India</div>
+    <div class="company-pill cp-indianit">TCS</div>
+    <div class="company-pill cp-indianit">Infosys</div>
+    <div class="company-pill cp-indianit">Wipro</div>
+    <div class="company-pill cp-midtier">LTIMindtree</div>
+    <div class="company-pill cp-midtier">Persistent Systems</div>
+    <div class="company-pill cp-midtier">Hexaware</div>
+    <div class="company-pill cp-product">Freshworks</div>
+    <div class="company-pill cp-product">Razorpay</div>
+    <div class="company-pill cp-product">Flipkart</div>
+    <div class="company-pill cp-big4">Deloitte India</div>
+    <div class="company-pill cp-big4">PwC India</div>
+    <div class="company-pill cp-big4">EY India</div>
+    <div class="company-pill cp-cloud">AWS India</div>
+    <div class="company-pill cp-cloud">Microsoft Azure</div>
+    <div class="company-pill cp-cloud">Google Cloud</div>
+    <div class="company-pill cp-semi">Samsung R&D India</div>
+    <div class="company-pill cp-semi">Qualcomm India</div>
+    <div class="company-pill cp-semi">Bosch India</div>
+
+    <div class="company-pill cp-consulting">Genpact</div>
+    
+    <div class="company-pill cp-engrd">KPIT</div>
+    <div class="company-pill cp-engrd">L&T Technology</div>
+    <div class="company-pill cp-bpo">Concentrix</div>
+    <div class="company-pill cp-bpo">Infosys BPM</div>
+    <div class="company-pill cp-bpo">TCS BPS</div>
+  </div>
+</section>
+
+<!-- TOP SKILLS -->
+<section id="top-skills">
+  <div class="fade-up" style="text-align:center">
+    <span class="section-tag">In-Demand Skills</span>
+    <h2 class="section-title" style="margin:0 auto 16px">Top Skills Hiring Managers Look For</h2>
+    <p class="section-sub" style="margin:0 auto 52px">The most sought-after technical and soft skills across Indian IT companies in 2024–25.</p>
+  </div>
+  <div class="skills-domains fade-up" id="skills-domains"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Career Minto</div>
+      <p class="footer-desc">India's most comprehensive IT career intelligence platform. Helping professionals navigate the tech industry with clarity and confidence.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Domains</div>
+      <ul class="footer-links">
+        <li><a href="#">Software & Dev</a></li>
+        <li><a href="#">Data & AI</a></li>
+        <li><a href="#">Cloud & DevOps</a></li>
+        <li><a href="#">Cybersecurity</a></li>
+        <li><a href="#">Testing & QA</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">Skills</a></li>
+        <li><a href="#">Salary Guide</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Interview Tips</a></li>
+        <li><a href="#">Resume Builder</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Career Minto. All rights reserved.</span>
+    <span>Made with ❤️ for India's IT professionals</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
